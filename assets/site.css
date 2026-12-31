@@ -53,6 +53,8 @@ main:focus{outline:none}
 .poster.ready{background:url(hero-poster.jpg) 72% 50%/cover}
 .stage video{opacity:0;will-change:transform;transition:opacity .6s var(--out)}
 .video-ready video{opacity:1}
+.stage .poster{transition:opacity .5s var(--out) .6s}
+.video-ready:not(.video-failed) .poster{opacity:0}
 .video-failed video{display:none}
 .video-failed .poster{background-image:url(hero-ending.jpg)}
 .scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,8,28,.72),rgba(5,8,28,.36) 38%,transparent 60%)}
