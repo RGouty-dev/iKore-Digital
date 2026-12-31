@@ -42,7 +42,7 @@
   }), { rootMargin: '0px 0px -12% 0px' });
   $$('.rv').forEach(el => seen.observe(el));
 
-  /* Especialidades: o símbolo acompanha o grupo que está a ser lido */
+  /* Serviços: o símbolo acompanha o grupo que está a ser lido */
   const now = $('.spec-now');
   const groups = $$('.group');
   const showGroup = g => {
@@ -50,29 +50,31 @@
     groups.forEach(x => x.classList.toggle('live', x === g));
     if (now.textContent !== g.dataset.group) now.textContent = g.dataset.group;
   };
-  const reading = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) showGroup(e.target); }),
-    { rootMargin: '-48% 0px -48% 0px' });
+  const reading = new IntersectionObserver(() => {
+    const past = groups.filter(g => g.getBoundingClientRect().top < innerHeight * 0.5);
+    showGroup(past[past.length - 1] || groups[0]);
+  }, { rootMargin: '99999px 0px -50% 0px' });
   groups.forEach(g => reading.observe(g));
   showGroup(groups[0]);
-  $$('.group [data-arm]').forEach(row => {
-    row.addEventListener('pointerenter', () => light('spec', [row.dataset.arm]));
+  $$('.group [data-area]').forEach(row => {
+    row.addEventListener('pointerenter', () => light('spec', row.dataset.arms.split(' ')));
     row.addEventListener('pointerleave', () => showGroup(row.closest('.group')));
   });
 
   /* Momento interativo: escolher o problema acende as peças certas */
-  const names = Object.fromEntries($$('.group [data-arm]').map(r => [r.dataset.arm, [$('dt', r).textContent, $('dd', r).textContent]]));
+  const areas = Object.fromEntries($$('.group [data-area]').map(r => [r.dataset.area, { name: $('dt', r).textContent, arms: r.dataset.arms.split(' ') }]));
   const out = $('.ask-out');
   const opts = $$('.ask-opts button');
   opts.forEach(b => b.addEventListener('click', () => {
     opts.forEach(o => o.setAttribute('aria-pressed', String(o === b)));
-    const ids = b.dataset.arms.split(' ');
-    light('ask', ids);
+    const picks = b.dataset.pick.split('|').map(p => { const i = p.indexOf(':'); return { area: areas[p.slice(0, i)], why: p.slice(i + 1) }; });
+    light('ask', picks.flatMap(p => p.area.arms));
     const ul = document.createElement('ul');
-    ids.forEach(id => {
+    picks.forEach(({ area, why }) => {
       const li = document.createElement('li');
       const s = document.createElement('strong');
-      s.textContent = names[id][0];
-      li.append(s, ' ', names[id][1]);
+      s.textContent = area.name;
+      li.append(s, ' ', why);
       ul.append(li);
     });
     const a = document.createElement('a');

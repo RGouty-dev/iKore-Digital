@@ -85,7 +85,7 @@ main:focus{outline:none}
 .problem-side{color:var(--soft);font-size:1.25rem;max-width:36ch}
 .problem-side p+p{margin-top:18px;color:var(--text)}
 
-/* Especialidades */
+/* Serviços: seis áreas em três capítulos */
 .spec{display:grid;grid-template-columns:minmax(300px,1fr) 1.35fr;gap:88px;padding-block:40px 120px}
 .spec-mark{position:sticky;top:0;align-self:start;height:100vh;display:flex;flex-direction:column;justify-content:center;gap:26px}
 .spec-now{font:600 1.5rem/1 var(--display);color:var(--text)}
@@ -100,10 +100,12 @@ main:focus{outline:none}
 .group-img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:var(--panel)}
 .group h3{font-size:clamp(1.8rem,2.6vw,2.5rem);margin:34px 0 12px}
 .group h3 span{color:var(--soft);font-weight:500}
-.group dl>div{display:grid;grid-template-columns:13rem 1fr;gap:6px 28px;padding:22px 0;border-top:1px solid rgba(90,103,156,.45);align-items:baseline}
-.group dt{font-weight:600;font-size:1.2rem;transition:color .3s var(--out)}
+.group dl>div{display:grid;grid-template-columns:13rem 1fr;gap:6px 28px;padding:28px 0;border-top:1px solid rgba(90,103,156,.45);align-items:baseline}
+.group dt{font:600 1.55rem/1.2 var(--display);letter-spacing:-.01em;transition:color .3s var(--out)}
+.group dt span{font:500 1rem/1 var(--body);letter-spacing:.02em;color:var(--soft)}
+.group dt em{display:block;width:fit-content;margin-top:10px;font:500 .95rem/1 var(--body);letter-spacing:0;color:var(--accent-hover);border:1px solid var(--accent);border-radius:8px;padding:6px 10px}
 .group dl>div:hover dt{color:var(--accent-hover)}
-.group dd{color:var(--soft)}
+.group .srv{margin-top:6px;color:var(--soft)}
 
 /* Momento interativo */
 .ask{background:var(--panel)}
@@ -174,7 +176,7 @@ main:focus{outline:none}
 @media (max-width:980px){
   .top nav{display:none}.top .btn-s{margin-left:auto}
   .spec{grid-template-columns:1fr;gap:0}
-  .spec-mark{height:auto;top:76px;z-index:2;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:12px 24px;margin:0 -24px 36px;background:rgba(7,11,36,.94)}
+  .spec-mark{height:auto;top:76px;z-index:2;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:12px 24px;margin:0 -24px 36px;background:var(--canvas)}
   .spec-mark .mark{width:58px}
   .ask-in{grid-template-columns:1fr 1fr}.ask-out{grid-column:1/-1;min-height:220px}
   .steps{grid-template-columns:1fr 1fr;row-gap:52px}.steps::before{display:none}
@@ -184,6 +186,7 @@ main:focus{outline:none}
 @media (max-width:720px){
   body{font-size:1.0625rem}
   .group dl>div{grid-template-columns:1fr}
+  .group dt em{display:inline-block;vertical-align:middle;margin:0 0 0 8px}
   .ask-in{grid-template-columns:1fr}.ask-mark{width:200px;margin-inline:auto}
   .steps{grid-template-columns:1fr;gap:36px}
   .foot{grid-template-columns:1fr}
